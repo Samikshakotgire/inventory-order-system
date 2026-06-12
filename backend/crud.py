@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from . import models, schemas
+import models, schemas
 
 
 def get_product(db: Session, product_id: int):

@@ -17,7 +17,7 @@ class Product(ProductBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class CustomerBase(BaseModel):
@@ -32,7 +32,7 @@ class Customer(CustomerBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class OrderBase(BaseModel):
@@ -51,4 +51,4 @@ class Order(OrderBase):
     product: Product
 
     class Config:
-        orm_mode = True
+        from_attributes = True
