@@ -1,0 +1,27 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+.env
+
+# Node
+node_modules/
+npm-debug.log
+dist/
+build/
+
+# Local DB
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/

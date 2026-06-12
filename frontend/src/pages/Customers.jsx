@@ -23,6 +23,16 @@ function Customers() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this customer?")) return;
+    try {
+      await api.delete(`/customers/${id}`);
+      fetchCustomers();
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Failed to delete customer');
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
@@ -72,6 +82,7 @@ function Customers() {
                   <th>Name</th>
                   <th>Email</th>
                   <th>Phone</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -80,6 +91,9 @@ function Customers() {
                     <td>{c.name}</td>
                     <td>{c.email}</td>
                     <td>{c.phone}</td>
+                    <td>
+                      <button onClick={() => handleDelete(c.id)} style={{background: 'none', border: 'none', color: 'var(--brand-danger)', cursor: 'pointer'}}>Delete</button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

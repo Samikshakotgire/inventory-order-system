@@ -60,3 +60,8 @@ docker-compose up --build
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:8000`
 - PostgreSQL: `localhost:5432`
+
+## Deployment
+The application is fully containerized and ready for deployment to platforms like Render, Vercel, and Docker Hub. Ensure to set the following environment variables in production:
+- `DATABASE_URL` (Backend)
+- `VITE_API_URL` (Frontend)

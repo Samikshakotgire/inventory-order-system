@@ -40,6 +40,16 @@ function Orders() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to cancel and delete this order?")) return;
+    try {
+      await api.delete(`/orders/${id}`);
+      fetchOrders();
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Failed to delete order');
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
@@ -51,7 +61,6 @@ function Orders() {
       });
       setForm({ customer_id: '', product_id: '', quantity: '' });
       fetchOrders();
-      // Also refetch products to update stock in other pages if needed
       fetchDropdownData();
     } catch (err) {
       setError(err.response?.data?.detail || 'Failed to place order');
@@ -98,11 +107,13 @@ function Orders() {
             <table className="table">
               <thead>
                 <tr>
-                  <th>Order ID</th>
+                  <th>ID</th>
                   <th>Customer</th>
                   <th>Product</th>
                   <th>Qty</th>
+                  <th>Total Amount</th>
                   <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -112,7 +123,11 @@ function Orders() {
                     <td>{o.customer.name}</td>
                     <td>{o.product.name}</td>
                     <td>{o.quantity}</td>
+                    <td>${o.total_amount ? o.total_amount.toFixed(2) : '0.00'}</td>
                     <td><span className="badge badge-success">{o.status}</span></td>
+                    <td>
+                      <button onClick={() => handleDelete(o.id)} style={{background: 'none', border: 'none', color: 'var(--brand-danger)', cursor: 'pointer'}}>Delete</button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

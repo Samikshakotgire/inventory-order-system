@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 from typing import Optional
 
@@ -8,7 +8,7 @@ class ProductBase(BaseModel):
     description: Optional[str] = None
     price: float
     sku: str
-    stock_quantity: int
+    stock_quantity: int = Field(ge=0, description="Product quantity cannot be negative")
 
 class ProductCreate(ProductBase):
     pass
@@ -38,7 +38,8 @@ class Customer(CustomerBase):
 class OrderBase(BaseModel):
     customer_id: int
     product_id: int
-    quantity: int
+    quantity: int = Field(gt=0, description="Order quantity must be positive")
+    total_amount: float = 0.0
 
 class OrderCreate(OrderBase):
     pass

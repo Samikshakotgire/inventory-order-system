@@ -28,6 +28,7 @@ class Order(Base):
     customer_id = Column(Integer, ForeignKey("customers.id"))
     product_id = Column(Integer, ForeignKey("products.id"))
     quantity = Column(Integer)
+    total_amount = Column(Float)
     status = Column(String, default="Pending")
     created_at = Column(DateTime, default=datetime.utcnow)
 
